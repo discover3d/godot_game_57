@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bt3x76dxh4rdk"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="CanvasGroup" type="CanvasGroup" parent="."]
+
+[node name="TextEdit" type="TextEdit" parent="."]
+offset_left = 462.0
+offset_top = 47.0
+offset_right = 642.0
+offset_bottom = 101.0
+text = "Testing-GameProjectK"

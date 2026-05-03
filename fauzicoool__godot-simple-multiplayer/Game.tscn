@@ -1,0 +1,138 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://assets/sprite_0002.png" type="Texture" id=1]
+[ext_resource path="res://assets/sprite3.png" type="Texture" id=2]
+[ext_resource path="res://Game.gd" type="Script" id=3]
+
+[sub_resource type="ConvexPolygonShape2D" id=1]
+points = PoolVector2Array( 0, 0, 8, 0, 8, 8, 0, 8 )
+
+[sub_resource type="TileSet" id=2]
+0/name = "sprite_0002.png 0"
+0/texture = ExtResource( 1 )
+0/tex_offset = Vector2( 0, 0 )
+0/modulate = Color( 1, 1, 1, 1 )
+0/region = Rect2( 0, 0, 8, 8 )
+0/tile_mode = 0
+0/occluder_offset = Vector2( 0, 0 )
+0/navigation_offset = Vector2( 0, 0 )
+0/shape_offset = Vector2( 0, 0 )
+0/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+0/shape = SubResource( 1 )
+0/shape_one_way = false
+0/shape_one_way_margin = 1.0
+0/shapes = [ {
+"autotile_coord": Vector2( 0, 0 ),
+"one_way": false,
+"one_way_margin": 1.0,
+"shape": SubResource( 1 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+} ]
+0/z_index = 0
+
+[node name="Game" type="Node2D"]
+script = ExtResource( 3 )
+
+[node name="map" type="TileMap" parent="."]
+tile_set = SubResource( 2 )
+cell_size = Vector2( 8, 8 )
+format = 1
+tile_data = PoolIntArray( 1900565, 0, 0, 1900566, 0, 0, 1900567, 0, 0, 1966096, 0, 0, 1966097, 0, 0, 1966098, 0, 0, 1966099, 0, 0, 1966101, 0, 0, 1966102, 0, 0, 1966103, 0, 0, 2031619, 0, 0, 2031620, 0, 0, 2031621, 0, 0, 2031622, 0, 0, 2031623, 0, 0, 2031624, 0, 0, 2031627, 0, 0, 2031628, 0, 0, 2031629, 0, 0, 2031630, 0, 0, 2031632, 0, 0, 2031633, 0, 0, 2031634, 0, 0, 2031635, 0, 0, 2031638, 0, 0, 2097155, 0, 0, 2097156, 0, 0, 2097157, 0, 0, 2097158, 0, 0, 2097159, 0, 0, 2097160, 0, 0, 2097163, 0, 0, 2097164, 0, 0, 2097165, 0, 0, 2097166, 0, 0, 2097169, 0, 0, 2097170, 0, 0, 2162692, 0, 0, 2162693, 0, 0, 2162694, 0, 0, 2162695, 0, 0, 2162700, 0, 0, 2162701, 0, 0 )
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2( 8, 176 )
+anchor_mode = 0
+current = true
+zoom = Vector2( 0.5, 0.5 )
+
+[node name="ui" type="CanvasLayer" parent="."]
+
+[node name="ui" type="Control" parent="ui"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="CenterContainer" type="CenterContainer" parent="ui/ui"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui/ui/CenterContainer"]
+margin_left = 195.0
+margin_top = 117.0
+margin_right = 316.0
+margin_bottom = 183.0
+
+[node name="Label" type="Label" parent="ui/ui/CenterContainer/VBoxContainer"]
+margin_right = 121.0
+margin_bottom = 14.0
+text = "SImple Multiplayer"
+
+[node name="line_edit_ip" type="LineEdit" parent="ui/ui/CenterContainer/VBoxContainer"]
+margin_top = 18.0
+margin_right = 121.0
+margin_bottom = 42.0
+placeholder_text = "ip address"
+caret_blink = true
+caret_blink_speed = 0.5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ui/ui/CenterContainer/VBoxContainer"]
+margin_top = 46.0
+margin_right = 121.0
+margin_bottom = 66.0
+
+[node name="host" type="Button" parent="ui/ui/CenterContainer/VBoxContainer/HBoxContainer"]
+margin_right = 58.0
+margin_bottom = 20.0
+size_flags_horizontal = 3
+text = "host"
+
+[node name="join" type="Button" parent="ui/ui/CenterContainer/VBoxContainer/HBoxContainer"]
+margin_left = 62.0
+margin_right = 121.0
+margin_bottom = 20.0
+size_flags_horizontal = 3
+text = "join"
+
+[node name="ui_controller" type="Control" parent="ui"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="left" type="TouchScreenButton" parent="ui/ui_controller"]
+position = Vector2( 64, 288 )
+rotation = 3.14159
+scale = Vector2( 5, 5 )
+normal = ExtResource( 2 )
+action = "left"
+
+[node name="right" type="TouchScreenButton" parent="ui/ui_controller"]
+position = Vector2( 88, 248 )
+scale = Vector2( 5, 5 )
+normal = ExtResource( 2 )
+action = "right"
+
+[node name="up" type="TouchScreenButton" parent="ui/ui_controller"]
+position = Vector2( 464, 288 )
+rotation = -1.5708
+scale = Vector2( 5, 5 )
+normal = ExtResource( 2 )
+action = "up"
+
+[node name="ip_address" type="Label" parent="ui"]
+margin_left = 192.0
+margin_top = 280.0
+margin_right = 313.0
+margin_bottom = 294.0
+text = "SImple Multiplayer"
+
+[node name="spawn_point" type="Node2D" parent="."]
+
+[node name="pos1" type="Position2D" parent="spawn_point"]
+position = Vector2( 48.5, 233 )
+
+[node name="pos2" type="Position2D" parent="spawn_point"]
+position = Vector2( 105.5, 231.5 )
+
+[node name="players_container" type="Node" parent="."]
+
+[connection signal="pressed" from="ui/ui/CenterContainer/VBoxContainer/HBoxContainer/host" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="ui/ui/CenterContainer/VBoxContainer/HBoxContainer/join" to="." method="_on_join_pressed"]

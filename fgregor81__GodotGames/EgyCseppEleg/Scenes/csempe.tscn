@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://d3jn7xoanxu4c"]
+
+[ext_resource type="Texture2D" uid="uid://cek5fdcsy44x" path="res://asset/background_tile.png" id="1_a6mn7"]
+
+[node name="Csempe" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_a6mn7")
+centered = false
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(25, 25)
